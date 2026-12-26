@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Muay Thai Coach</title>
+  <meta name="description" content="A Muay Thai round timer with a coach who calls out your combos." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" />
+  <script type="module" crossorigin src="./assets/index-DyTdsAy3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B7zT-sAA.css">
+</head>
+<body>
+  <main id="setup" class="screen">
+    <header><h1>New workout</h1></header>
+
+    <h2 class="big">Quick start</h2>
+    <div class="cardWrap">
+    <button type="button" class="card c-striking" data-pre="striking">
+      <b>Striking mix</b><span class="time" data-time="striking"></span>
+      <span>8 rounds of 3 min, 30 sec rest</span>
+      <span class="strip" id="mix"></span>
+      <span class="key"><span><i class="t-addon"></i>Finisher</span><span><i class="t-boxing"></i>Boxing</span><span><i class="t-mash"></i>Mash up</span></span>
+    </button>
+      <button type="button" class="shuffle" data-shuffle hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.6 0 2.7-1 3.6-2.4M13.4 9.4C14.3 8 15.4 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button>
+    </div>
+    <div class="two">
+      <button type="button" class="card c-fitness" data-pre="fitness">
+        <b>Fitness</b><span class="time" data-time="fitness"></span><span>Strikes + conditioning<br />8 x 3 min, 30 sec rest</span>
+        <span class="strip" id="fitStrip"></span>
+        <span class="key" id="fitKey"><span><i class="burnKey"></i>Burnout</span></span>
+      </button>
+      <button type="button" class="card c-boxing" data-pre="boxing">
+        <b>Boxing only</b><span class="time" data-time="boxing"></span><span>Just punches<br />8 x 3 min, 30 sec rest</span>
+        <span class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <div id="saved" class="chips"></div>
+
+    <h2 class="big">Or build your own</h2>
+    <div id="plan">
+      <div class="strip" id="planStrip" role="img"></div>
+      <div class="planFoot"><div class="key" id="planKey"></div><button type="button" class="shuffle" data-shuffle hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.6 0 2.7-1 3.6-2.4M13.4 9.4C14.3 8 15.4 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
+    </div>
+    <h3>Round types to include</h3>
+    <div id="types"></div>
+    <p class="note" id="about"></p>
+    <h3>Length</h3>
+    <div class="seg" data-seg="mode"></div>
+    <div class="step">
+      <button type="button" class="pm" data-len="-1" aria-label="Decrease">&minus;</button>
+      <div><strong id="val"></strong><span id="unit"></span></div>
+      <button type="button" class="pm" data-len="1" aria-label="Increase">+</button>
+    </div>
+    <p class="note" id="sum" role="status"></p>
+
+    <details id="advanced">
+      <summary><span>Advanced settings<small>Pace, moves, rounds, burnouts, coach</small></span></summary>
+      <div class="adv">
+        <details class="sec" id="pace">
+          <summary><span>Pace<small id="paceNow"></small></span></summary>
+          <div class="secBody">
+            <div class="row"><span>Round length</span><span><button type="button" class="pm" data-t="round" data-d="-30" aria-label="Shorter rounds">&minus;</button><span id="roundLen"></span><button type="button" class="pm" data-t="round" data-d="30" aria-label="Longer rounds">+</button></span></div>
+            <div class="row"><span>Rest</span><span><button type="button" class="pm" data-t="rest" data-d="-15" aria-label="Shorter rest">&minus;</button><span id="restLen"></span><button type="button" class="pm" data-t="rest" data-d="15" aria-label="Longer rest">+</button></span></div>
+            <h3>Tempo</h3>
+            <div class="seg" data-seg="tempo"></div>
+          </div>
+        </details>
+        <details class="sec" id="combos">
+          <summary><span>Moves and combos<small id="combosNow"></small></span></summary>
+          <div class="secBody">
+            <label class="field">Level
+              <select id="level">
+                <option value="basic">Basic</option>
+                <option value="intermediate">Intermediate (includes basic)</option>
+                <option value="advanced">Advanced (everything)</option>
+                <option value="custom" hidden>Custom</option>
+              </select>
+            </label>
+            <p class="note">Sets the moves and burnouts included, and the reps in fitness rounds.</p>
+            <div class="fields">
+              <label class="field">Longest combo
+                <select data-set="maxLength"><option value="2">2 moves</option><option value="3">3 moves</option><option value="4">4 moves</option><option value="5">5 moves</option></select>
+              </label>
+              <label class="field">Combo builds
+                <select data-set="builds"><option value="0">Off</option><option value="0.15">Sometimes</option><option value="0.35">Often</option></select>
+              </label>
+            </div>
+            <label class="field">Classic combos mixed in: <span id="curatedVal"></span>
+              <input type="range" min="0" max="100" step="5" data-set="curated" />
+            </label>
+            <h3>Moves to include</h3>
+            <div id="moves"></div>
+          </div>
+        </details>
+        <details class="sec" id="rounds">
+          <summary><span>Rounds<small id="roundsNow"></small></span></summary>
+          <div class="secBody">
+            <h3>Order</h3>
+            <div class="seg" data-seg="order"></div>
+            <p class="note" id="orderNote"></p>
+            <div id="manual"></div>
+            <label class="row"><span>Finish with a core round</span><input type="checkbox" data-set="coreLast" /></label>
+            <div class="sub2" id="addonOptions">
+              <h3>Finisher rounds: end every combo with</h3>
+              <div class="seg" data-seg="addon"></div>
+            </div>
+            <div class="sub2" id="fitnessOptions">
+              <h3>Fitness rounds: how many exercises</h3>
+              <div class="seg" data-seg="freq"></div>
+              <h3>Fitness rounds: focus</h3>
+              <div class="seg" data-seg="focus"></div>
+            </div>
+          </div>
+        </details>
+        <details class="sec" id="intensity">
+          <summary><span>Rumbles and burnouts<small id="intensityNow"></small></span></summary>
+          <div class="secBody">
+            <h3>Rumbles</h3>
+            <p class="note">10 to 20 seconds of all-out freestyle during a round. Not in core rounds.</p>
+            <div class="seg" data-seg="rumble"></div>
+            <h3 class="next">Burnouts</h3>
+            <p class="note">Extra work after the bell, before you rest.</p>
+            <select data-set="finish" aria-label="When to have burnouts"><option value="off">None</option><option value="every">Every round</option><option value="other">Every other round</option><option value="random">Random rounds</option><option value="start">Start only</option><option value="half">Halfway and end</option><option value="end">End only</option></select>
+            <p class="note" id="finishNote"></p>
+            <div id="burnouts">
+              <p class="label">Burnout level</p>
+              <div class="seg" data-seg="burnLen"></div>
+              <label class="row"><span>Timed<br /><small class="note" id="timedNote"></small></span><input type="checkbox" data-set="timed" /></label>
+              <div id="timedBody"><div id="timedItems"></div></div>
+              <label class="row"><span>Challenge sets<br /><small class="note">A set amount, as fast as you can</small></span><input type="checkbox" data-set="challenge" /></label>
+              <div class="kind" id="challengeBody">
+                <div id="challengeItems"></div>
+                <p class="note" id="burnLenNote"></p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="sec" id="coach">
+          <summary><span>Coach<small id="coachNow"></small></span></summary>
+          <div class="secBody">
+            <label class="field">Voice
+              <select id="voice" data-set="voice"></select>
+            </label>
+            <label class="field" id="rateWrap">Speed <span id="rateVal"></span>
+              <input type="range" min="0.7" max="1.6" step="0.05" data-set="rate" />
+            </label>
+            <label class="row"><span>Mix with my music<br /><small class="note">On iPhone, silent mode then mutes the coach</small></span><input type="checkbox" data-set="music" /></label>
+            <label class="row"><span>Encouragement</span><input type="checkbox" data-set="encourage" /></label>
+            <label class="row" id="funWrap"><span>Fun phrases<br /><small class="note">Mixes in lines from films, TV and games</small></span><input type="checkbox" data-set="fun" /></label>
+            <h3>Callouts</h3>
+            <label class="row"><span>Call punches by number<br /><small class="note">1 is jab, 6 is rear uppercut</small></span><input type="checkbox" data-set="numbers" /></label>
+            <label class="row"><span>Say "high" on punches<br /><small class="note">Otherwise only "low" is said</small></span><input type="checkbox" data-set="sayHigh" /></label>
+            <label class="field">Language
+              <select data-set="lang"><option value="en">English</option><option value="th">Thai terms</option></select>
+            </label>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <div id="saveSetup">
+      <h3>Save this setup</h3>
+      <div class="saveRow">
+        <input type="text" id="presetName" maxlength="24" placeholder="Tuesday 30 minutes" aria-label="Name for this setup" />
+        <button type="button" class="ghost" id="save">Save</button>
+      </div>
+    </div>
+
+
+    <button type="button" class="ghost" id="soundCheck">Test bell and voice</button>
+    <p id="voiceStatus" class="note" role="status"></p>
+
+    <div class="bar"><div id="tip" hidden><span id="tipText" role="status"></span><button type="button" id="tipFix"></button><button type="button" id="tipClose" aria-label="Close">&times;</button></div><button type="button" class="go" id="start">Start workout</button></div>
+  </main>
+
+  <main id="workout" hidden>
+    <div class="top"><span id="phase"></span><span id="roundType"></span></div>
+    <div class="strip" id="progress"></div>
+    <div id="clock" role="timer">0:00</div>
+    <div id="combo"></div>
+    <div id="drillClock"></div>
+    <p id="detail"></p>
+    <button type="button" id="done" class="outline" hidden>Done</button>
+    <div id="hear" hidden><span id="hearText" role="status"></span><button type="button" id="hearFix">Play anyway</button></div>
+    <div class="transport">
+      <button type="button" id="prevRound" title="Restart round (twice: previous round)" aria-label="Restart or previous round"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM20 5v14L9 12z" /></svg></button>
+      <button type="button" id="prev" title="Previous combo" aria-label="Previous combo"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z" /></svg></button>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="next" title="Next combo" aria-label="Next combo"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z" /></svg></button>
+      <button type="button" id="nextRound" title="Skip to the end of this round or rest" aria-label="Skip round or rest"><svg viewBox="0 0 24 24"><path d="M16.500 5H19v14h-2.500zM4 5v14l11-7z" /></svg></button>
+    </div>
+    <button type="button" id="stop" class="outline" hidden>End workout</button>
+  </main>
+
+</body>
+</html>
