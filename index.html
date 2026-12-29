@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Muay Thai Coach</title>
   <meta name="description" content="A Muay Thai round timer with a coach who calls out your combos." />
-  <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" />
-  <script type="module" crossorigin src="./assets/index-qo0iBppw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B7zT-sAA.css">
+  <meta name="claude:search" content="A Muay Thai workout timer with a coach who calls out combos. Pick a quick start or build your own rounds, tap Start, and throw what he calls: punches, kicks, knees, elbows, defenses and burnouts. Blue phone-sized timer with a big clock. Also a heavy bag or shadowboxing round timer." />
+  <script type="module" crossorigin src="./assets/index-CbrA6yTS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-41e2dx2c.css">
 </head>
 <body>
   <main id="setup" class="screen">
@@ -39,8 +38,16 @@
 
     <h2 class="big">Or build your own</h2>
     <div id="plan">
+      <div class="planHead"><b id="planName"></b><button type="button" class="shuffle" id="names" aria-controls="planStrip"></button></div>
       <div class="strip" id="planStrip" role="img"></div>
       <div class="planFoot"><div class="key" id="planKey"></div><button type="button" class="shuffle" data-shuffle hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10h4M3 17h3.5c1.6 0 2.7-1 3.6-2.4M13.4 9.4C14.3 8 15.4 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
+      <div id="order">
+        <b>Order</b>
+        <div class="seg" data-seg="order"></div>
+        <p class="note" id="orderNote"></p>
+        <div id="manual"></div>
+      </div>
+      <button type="button" class="ghost" id="backManual" hidden>Back to previous manual order</button>
     </div>
     <h3>Round types to include</h3>
     <div id="types"></div>
@@ -96,10 +103,6 @@
         <details class="sec" id="rounds">
           <summary><span>Rounds<small id="roundsNow"></small></span></summary>
           <div class="secBody">
-            <h3>Order</h3>
-            <div class="seg" data-seg="order"></div>
-            <p class="note" id="orderNote"></p>
-            <div id="manual"></div>
             <label class="row"><span>Finish with a core round</span><input type="checkbox" data-set="coreLast" /></label>
             <div class="sub2" id="addonOptions">
               <h3>Finisher rounds: end every combo with</h3>
@@ -145,7 +148,8 @@
             <label class="field" id="rateWrap">Speed <span id="rateVal"></span>
               <input type="range" min="0.7" max="1.6" step="0.05" data-set="rate" />
             </label>
-            <label class="row"><span>Mix with my music<br /><small class="note">On iPhone, silent mode then mutes the coach</small></span><input type="checkbox" data-set="music" /></label>
+            <label class="row"><span>Mix with my music<br /><small class="note" id="mixNote">On iPhone, silent mode then mutes the coach</small></span><input type="checkbox" data-set="music" /></label>
+            <label class="row" id="dipWrap" hidden><span>Lower my music for the coach<br /><small class="note">It comes back up after each call</small></span><input type="checkbox" data-set="dip" /></label>
             <label class="row"><span>Encouragement</span><input type="checkbox" data-set="encourage" /></label>
             <label class="row" id="funWrap"><span>Fun phrases<br /><small class="note">Mixes in lines from films, TV and games</small></span><input type="checkbox" data-set="fun" /></label>
             <h3>Callouts</h3>
@@ -171,7 +175,7 @@
     <button type="button" class="ghost" id="soundCheck">Test bell and voice</button>
     <p id="voiceStatus" class="note" role="status"></p>
 
-    <div class="bar"><div id="tip" hidden><span id="tipText" role="status"></span><button type="button" id="tipFix"></button><button type="button" id="tipClose" aria-label="Close">&times;</button></div><button type="button" class="go" id="start">Start workout</button></div>
+    <div class="bar"><div id="tip" hidden><span id="tipText" role="status"></span><button type="button" id="tipFix"></button><button type="button" id="tipClose" aria-label="Close">&times;</button></div><button type="button" class="go" id="start">Start workout<small id="startWhat"></small></button></div>
   </main>
 
   <main id="workout" hidden>
